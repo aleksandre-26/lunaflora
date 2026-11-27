@@ -1,0 +1,422 @@
+/* ფერთა პალიტრას, შრიფტებსა და გვერდის მინდორს ადგენს. */
+:root {
+  --paper: #f8f6fa;
+  --ink: #302338;
+  --muted: #675b70;
+  --purple: #715186;
+  --line: #ddd5e2;
+  --lilac: #e3c5fc;
+  --serif: "Noto Serif Georgian", Sylfaen, Georgia, serif;
+  --sans: "Noto Sans Georgian", "Segoe UI", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 6.5vw, 7rem);
+  color-scheme: light;
+}
+
+/* ჩარჩოსა და შიდა დაშორებას ელემენტის ზომაში ითვლის. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* ბმულით არჩეულ სექციამდე რბილად გადადის. */
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+
+/* მთელ გვერდს ქაღალდისფერ ფონსა და ძირითად ტიპოგრაფიას აძლევს. */
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--sans); }
+
+/* სათაურებისა და აბზაცების დაშორებას კომპონენტებს უტოვებს. */
+h1, h2, h3, p { margin: 0; }
+
+/* ბმულებს გარემოს ფერს ანიჭებს. */
+a { color: inherit; text-decoration: none; }
+
+/* ღილაკებს გვერდის შრიფტსა და მაუსის მაჩვენებელს აძლევს. */
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* კლავიატურით არჩეულ ელემენტს მკაფიო ჩარჩოთი აღნიშნავს. */
+:focus-visible { outline: 3px solid #8e59b0; outline-offset: 5px; }
+
+/* ტექსტის მონიშვნას იასამნისფრად აფერადებს. */
+::selection { color: #27162e; background: #e0c4f0; }
+
+/* გვერდის სექციებს საერთო სიგანესა და მინდვრებს აძლევს. */
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 83rem); margin-inline: auto; }
+
+/* კოლექციაზე სწრაფი გადასვლის ბმულს ფოკუსამდე ეკრანს მიღმა ინახავს. */
+.skip-link { position: fixed; z-index: 10; top: .8rem; left: 1rem; padding: .6rem 1rem; background: white; transform: translateY(-170%); }
+
+/* კლავიატურის პირველივე ფოკუსზე სწრაფ ბმულს აჩენს. */
+.skip-link:focus { transform: none; }
+
+/* სანავიგაციო ზოლს რძისფერ ფონს აძლევს. */
+.masthead { background: var(--paper); }
+
+/* ლოგოსა და მენიუს ერთ ხაზზე ათავსებს. */
+.masthead-inner { min-height: 4.65rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+
+/* ბრენდის სახელს მაღალი კონტრასტის დახრილი ასოებით წერს. */
+.brand { display: inline-flex; align-items: center; gap: .66rem; font: italic 500 2.15rem/1 Georgia, "Times New Roman", serif; letter-spacing: -.075em; color: #392541; }
+
+/* ნახევარმთვარის ნიშანს ცალკე სივრცეს უნარჩუნებს. */
+.brand-moon { position: relative; display: inline-block; flex: none; width: 2.1rem; height: 2.25rem; color: #765589; }
+
+/* ფერთა გამჭვირვალე ამონაჭრით ნახევარმთვარეს ხატავს. */
+.brand-moon::before { content: ""; position: absolute; inset: .17rem .18rem .13rem 0; border-radius: 50%; background: radial-gradient(ellipse at 73% 24%, transparent 46%, currentColor 48%); transform: rotate(-21deg); }
+
+/* ნახევარმთვარეს ოთხქიმიან ვარსკვლავს უმატებს. */
+.brand-moon::after { content: "✦"; position: absolute; right: -.02rem; top: -.13rem; font: 1.22rem/1 Georgia, serif; }
+
+/* სანავიგაციო ბმულებს თანაბარი რიტმით განალაგებს. */
+nav { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 3rem); font-size: .925rem; font-weight: 500; }
+
+/* მენიუსა და ქვედა ბმულებს ფერის რბილ ცვლილებას აძლევს. */
+nav a, .top-link { transition: color .2s, background-color .2s; }
+
+/* აქტიურ ბმულს მეწამული ელფერით გამოყოფს. */
+nav a:hover, .top-link:hover { color: #8951a2; }
+
+/* სტუმრობის ბმულს მომრგვალებულ ჩარჩოში სვამს. */
+.visit-link { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; border: 1px solid #cfc2d8; border-radius: 3rem; padding: .48rem 1.08rem; }
+
+/* გადატარებისას სტუმრობის ბმულს ფონს უცვლის. */
+.visit-link:hover { background-color: #eee5f3; }
+
+/* ადგილმდებარეობის ნიშნის წვეტიან გარსს ხატავს. */
+.pin { display: inline-block; position: relative; flex: none; width: .7rem; height: .7rem; border: 1.4px solid currentColor; border-radius: 50% 50% 50% 0; transform: translateY(-.08rem) rotate(-45deg); }
+
+/* ადგილმდებარეობის ნიშნის შუაგულში წერტილს ამატებს. */
+.pin::after { content: ""; position: absolute; width: 3px; height: 3px; border-radius: 50%; background: currentColor; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* მთავარი სცენის გამოსახულებასა და წარწერებს ერთ ჩარჩოში აქცევს. */
+.hero { position: relative; overflow: hidden; isolation: isolate; color: #fff8fd; background: #21162b; }
+
+/* მთვარის პანორამას ტექსტის უკან აჩენს. */
+.hero-photo { position: absolute; inset: 0; z-index: -3; background: #21162b var(--lunar-photo) center 54% / cover no-repeat; }
+
+/* მარცხნივ ტექსტის, ქვემოთ კი მცირე წარწერების კონტრასტს ზრდის. */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(90deg, #120d1ce3 0%, #170f21a8 27%, #1b132530 52%, transparent 72%), linear-gradient(0deg, #150d22a6, transparent 20%); }
+
+/* შესავლის ტექსტისთვის სივრცეს, ქვემოთ კი სანავიგაციო ხაზს ტოვებს. */
+.hero-inner { position: relative; min-height: clamp(32rem, 39vw, 39rem); display: flex; align-items: center; padding-block: 3rem 4.8rem; }
+
+/* ტექსტის სვეტს ფოტოზე ზომიერ სიგანეს აძლევს. */
+.hero-copy { max-width: 32rem; }
+
+/* პატარა ინგლისურ წარწერებს გაშლილი ასოებით აწყობს. */
+.kicker { display: flex; align-items: center; gap: .8rem; color: var(--purple); font: 600 .75rem/1.4 "Segoe UI", Arial, sans-serif; letter-spacing: .18em; }
+
+/* წარწერების წინ თხელ ხაზს ხატავს. */
+.kicker::before { content: ""; width: 2.1rem; height: 1px; background: currentColor; opacity: .75; }
+
+/* მუქ ფონზე შესავლის წარწერას ნათელ იასამნისფერს აძლევს. */
+.hero-kicker { color: #e7c5f3; }
+
+/* სათაურის ქართულ ასოებს დიდ ზომასა და მჭიდრო რიტმს აძლევს. */
+h1 { margin-block: .9rem 1.15rem; font: 400 clamp(3.65rem, 5.5vw, 5.7rem)/1.09 var(--serif); letter-spacing: -.055em; }
+
+/* სათაურის მეორე ხაზს იისფერ მელნად გამოყოფს. */
+h1 em { color: #e5c4f7; font-style: italic; }
+
+/* შესავლის ტექსტს მოკლე, ადვილად წასაკითხ ხაზებად ყოფს. */
+.intro { max-width: 25rem; font-size: 1rem; line-height: 1.85; color: #f4e9f5; }
+
+/* მთავარი ღილაკის, ანიმაციისა და ფრთების საყრდენს ქმნის. */
+.wing-button { position: relative; display: inline-flex; isolation: isolate; margin: 1.75rem 0 0 1.1rem; border-radius: 5rem; outline-color: #ffdfac; }
+
+/* ღილაკს ნათელ ზედაპირსა და რბილ საწყის შუქს აძლევს. */
+.button-face { display: flex; position: relative; z-index: 1; gap: .72rem; align-items: center; justify-content: center; min-height: 3.05rem; padding: .62rem 1.55rem; color: #38203f; border: 1px solid #f9eaff; border-radius: inherit; background: linear-gradient(115deg, #f3defd, #dcb9f4); box-shadow: 0 3px 18px #c68ce633, inset 0 0 0 3px #ffffff24; font-size: 1rem; font-weight: 650; transition: box-shadow .32s, background-color .32s, transform .32s; }
+
+/* ღილაკზე ვარსკვლავს მუქი იისფრით აჩენს. */
+.button-face > span { color: #765089; font-size: 1.1rem; }
+
+/* ფრთის სახსარს ღილაკის მარცხენა კიდეს ამაგრებს. */
+.wing { position: absolute; z-index: -1; width: 3.8rem; height: 3rem; right: calc(100% - .35rem); top: -.5rem; pointer-events: none; }
+
+/* მეორე ფრთას სარკისებურად მარჯვენა მხარეს ათავსებს. */
+.wing-right { left: calc(100% - .35rem); right: auto; transform: scaleX(-1); }
+
+/* ნაკეცებსა და კბილანებიან კიდეს ხატავს და ფრთას ღილაკთან კეცავს. */
+.wing::before {
+  content: ""; display: block; width: 100%; height: 100%;
+  background: conic-gradient(from -88deg at 61% 22%, #f3d8fa 0deg 13deg, #b78acb 14deg 67deg, #f6d4ff 69deg 72deg, #b48cc9 73deg 111deg, #e6b9f4 112deg 115deg, #9167b1 116deg 155deg, #d6acec 156deg 159deg, #b995ce 160deg);
+  clip-path: polygon(100% 72%, 80% 51%, 63% 23%, 57% 4%, 48% 19%, 19% 16%, 0 5%, 9% 30%, 13% 53%, 25% 47%, 34% 48%, 40% 77%, 52% 65%, 62% 67%, 70% 94%, 79% 83%, 89% 82%, 100% 90%);
+  transform-origin: 100% 77%; transform: rotate(-18deg) scale(.38, .54); transition: transform .46s cubic-bezier(.18,.84,.24,1.16);
+}
+
+/* მაუსით, შეხებით ან კლავიატურით გააქტიურებისას ორივე ფრთას შლის. */
+.wing-button:is(:hover, :focus-visible, :active) .wing::before { transform: rotate(9deg) scale(1); }
+
+/* ფრთების გაშლასთან ერთად ღილაკს თბილ ნათებას აძლევს. */
+.wing-button:is(:hover, :focus-visible, :active) .button-face { transform: translateY(-1px); box-shadow: 0 0 0 3px #f1c2ff30, 0 0 18px #ffd4aeb0, 0 0 38px #ee9cb183; }
+
+/* ნაწილაკების საწყის არეს ღილაკის ზომას არგებს. */
+.embers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+/* თითოეულ ნაპერწკალს ალის ფორმას, ფერსა და საწყის პოზიციას აძლევს. */
+.embers i { --drift: -1.3rem; --rise: -2.8rem; --delay: 0s; position: absolute; left: 4%; top: 35%; width: .31rem; height: .49rem; opacity: 0; background: #ffdd91; border-radius: 80% 10% 70% 60%; box-shadow: 0 0 6px 2px #ff883e; }
+
+/* მეორე ნაპერწკალს მარცხნიდან მაღლა მიმართავს. */
+.embers i:nth-child(2) { left: 15%; top: 22%; --rise: -3.7rem; --delay: -.6s; }
+
+/* მესამე ნაპერწკალს ღილაკის წინა მეოთხედიდან უშვებს. */
+.embers i:nth-child(3) { left: 29%; top: 8%; --drift: -.4rem; --delay: -.3s; }
+
+/* მეოთხე ნაპერწკალს შუაგულიდან უფრო მაღლა სწევს. */
+.embers i:nth-child(4) { left: 47%; top: 6%; --drift: .6rem; --rise: -3.5rem; --delay: -.9s; }
+
+/* მეხუთე ნაპერწკალს მარჯვენა მხარისკენ ხრის. */
+.embers i:nth-child(5) { left: 67%; top: 12%; --drift: 1rem; --delay: -.1s; }
+
+/* მეექვსე ნაპერწკალს გრძელ ტრაექტორიას აძლევს. */
+.embers i:nth-child(6) { left: 81%; top: 18%; --drift: 1.6rem; --rise: -3.6rem; --delay: -.52s; }
+
+/* მეშვიდე ნაპერწკალს მარჯვენა ფრთასთან აჩენს. */
+.embers i:nth-child(7) { left: 98%; top: 45%; --drift: 2.2rem; --rise: -1.9rem; --delay: -.76s; }
+
+/* მერვე ნაპერწკალს მარცხენა ფრთის წინ უშვებს. */
+.embers i:nth-child(8) { left: 1%; top: 62%; --drift: -2.1rem; --rise: -1.8rem; --delay: -.22s; }
+
+/* ღილაკის გააქტიურებისას ნაპერწკლების ციკლს იწყებს. */
+.wing-button:is(:hover, :focus-visible, :active) .embers i { animation: firefly 1.2s ease-out var(--delay) infinite; }
+
+/* ნაპერწკლის გაჩენას, აფრენასა და ჩაქრობას განსაზღვრავს. */
+@keyframes firefly {
+  /* ნაწილაკი პატარა და გამჭვირვალე იბადება. */
+  0% { opacity: 0; transform: translate(0, 0) rotate(20deg) scale(.4); }
+  /* აფრენისას ნაწილაკი ყველაზე კაშკაშაა. */
+  22% { opacity: 1; }
+  /* გაფრენის ბოლოს ნაპერწკალი ქრება. */
+  100% { opacity: 0; transform: translate(var(--drift), var(--rise)) rotate(95deg) scale(.15); }
+}
+
+/* ცაში ორი მცირე ვარსკვლავის ციმციმს მართავს. */
+.glint { position: absolute; z-index: -1; color: #e5d1ff; pointer-events: none; animation: starlight 4.5s ease-in-out infinite alternate; }
+
+/* პირველ ვარსკვლავს სათაურის ზემოთ ათავსებს. */
+.glint-one { left: 40%; top: 10%; font-size: 1rem; }
+
+/* მეორე ვარსკვლავის ზომასა და ციმციმის დროს ცვლის. */
+.glint-two { left: 32%; top: 75%; font-size: 1.3rem; animation-delay: -3s; }
+
+/* ვარსკვლავების შუქს რბილად ამცირებს და ზრდის. */
+@keyframes starlight {
+  /* ვარსკვლავი მკრთალად მოჩანს. */
+  from { opacity: .26; transform: scale(.8); }
+  /* ვარსკვლავი ოდნავ ფართოვდება და ნათდება. */
+  to { opacity: .88; transform: scale(1.1); }
+}
+
+/* შესავლის ქვედა მინიშნებებს პანორამის კიდეებზე ანაწილებს. */
+.hero-foot { position: absolute; bottom: 1.2rem; inset-inline: 0; display: flex; align-items: center; justify-content: space-between; gap: 1.3rem; color: #f4e8f8; }
+
+/* ჩამოსქროლვის ბმულსა და ადგილის წარწერას ნიშნებთან აწყობს. */
+.scroll-link, .location { display: inline-flex; align-items: center; gap: .65rem; }
+
+/* ჩამოსქროლვის მინიშნებას გამოკვეთილ მცირე ტექსტად ტოვებს. */
+.scroll-link { font-size: .8125rem; min-height: 2rem; }
+
+/* მაუსის პატარა კონტურს ხატავს. */
+.mouse { position: relative; width: .78rem; height: 1.15rem; border: 1px solid currentColor; border-radius: 1rem; }
+
+/* მაუსის რგოლს ცენტრში ათავსებს. */
+.mouse::before { content: ""; position: absolute; width: 2px; height: 4px; border-radius: 1px; background: currentColor; left: calc(50% - 1px); top: 3px; }
+
+/* მთვარის ადგილის სახელს ატლასის წარწერის სტილს აძლევს. */
+.location { font: italic 1rem/1.3 Georgia, serif; letter-spacing: .02em; }
+
+/* კოლექციის ირგვლივ ღია სივრცეს ტოვებს. */
+.collection { padding-block: clamp(3rem, 4.5vw, 4.75rem) clamp(4rem, 6vw, 6.5rem); }
+
+/* კოლექციის სათაურსა და მოკლე ტექსტს გვერდიგვერდ აწყობს. */
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 1.8rem; }
+
+/* სექციების სათაურებს ერთიან ქართულ ტიპოგრაფიას აძლევს. */
+h2 { font: 400 clamp(2.25rem, 3.25vw, 3.55rem)/1.22 var(--serif); letter-spacing: -.045em; }
+
+/* პატარა წარწერასა და სათაურს შორის მანძილს ტოვებს. */
+.kicker + h2 { margin-top: .55rem; }
+
+/* კოლექციის სათაურთან თხელ ვარსკვლავს ათავსებს. */
+.title-star { display: inline-block; color: #9979a8; margin-left: .5em; vertical-align: middle; font: .48em/1 Georgia, serif; }
+
+/* კოლექციის აღწერას სათაურის ქვედა კიდეზე ასწორებს. */
+.collection-intro { color: var(--muted); line-height: 1.7; font-size: .9375rem; padding-bottom: .18rem; }
+
+/* ზუსტად სამ ბარათს ერთნაირი სიგანის სვეტებად აწყობს. */
+.flower-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem); }
+
+/* ყვავილის ფოტოსა და აღწერას საერთო ბარათში აქცევს. */
+.flower-card { position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: #fdfbfd; transition: transform .32s ease, box-shadow .32s, border-color .32s; }
+
+/* გადატარებისას ბარათს სწევს და ნაზ ჩრდილს აჩენს. */
+.flower-card:is(:hover, :focus-within) { transform: translateY(-6px); border-color: #baa5c6; box-shadow: 0 14px 30px #40264817; }
+
+/* ფოტოს ჩარჩოს მუდმივ პროპორციას აძლევს. */
+.flower-photo { position: relative; overflow: hidden; aspect-ratio: 1.58; background: #443347; }
+
+/* ყვავილის სურათს ჩარჩოში სრულად აფენს. */
+.flower-photo img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s ease; }
+
+/* ბარათის გააქტიურებისას ყვავილს მსუბუქად ადიდებს. */
+.flower-card:is(:hover, :focus-within) img { transform: scale(1.055); }
+
+/* ყვავილის თვისებას ფოტოს კუთხეში ღია ფონზე წერს. */
+.flower-tag { position: absolute; top: .9rem; left: .9rem; display: inline-flex; align-items: center; gap: .35rem; background: #fcf7fcf0; color: #44314b; border-radius: 2rem; padding: .23rem .62rem; font-size: .75rem; font-weight: 600; }
+
+/* ბარათის ტექსტს შიდა მინდორს აძლევს. */
+.card-copy { padding: 1.1rem clamp(1rem, 1.4vw, 1.45rem) 1.35rem; }
+
+/* ყვავილის ლათინურ სახელს ბოტანიკური ატლასივით წერს. */
+.botanical-name { font: italic 1rem/1.4 Georgia, serif; color: var(--purple); }
+
+/* ქართულ სახელსა და ფასს ერთ ხაზზე ათავსებს. */
+.product-line { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; margin-block: .25rem .45rem; }
+
+/* ყვავილის დასახელებას მკაფიო სათაურად აჩვენებს. */
+h3 { font: 500 clamp(1.3rem, 1.8vw, 1.75rem)/1.35 var(--serif); letter-spacing: -.025em; }
+
+/* დეტალების ღილაკს სათაურის იერს უნარჩუნებს. */
+.flower-open { padding: 0; border: 0; background: transparent; text-align: start; }
+
+/* დასაჭერ არეს მთელ ბარათზე ავრცელებს. */
+.flower-open::after { content: ""; position: absolute; inset: 0; }
+
+/* ფასს მკაფიოდ და გაუწყვეტლად წერს. */
+.price { flex: none; color: #624471; font-size: .95rem; font-weight: 600; }
+
+/* ბარათის აღწერის ფერსა და ხაზებს არეგულირებს. */
+.flower-desc { color: var(--muted); font-size: .9375rem; }
+
+/* სათბურის ამბავს ღია ლავანდისფერ ზოლში გამოყოფს. */
+.greenhouse { background: #eee7f2; border-block: 1px solid var(--line); }
+
+/* სათბურის ამბავსა და მისამართს ორ სვეტად აწყობს. */
+.greenhouse-inner { display: grid; grid-template-columns: 1.7fr 1fr; gap: clamp(2.2rem, 8vw, 10rem); align-items: center; padding-block: clamp(3rem, 5vw, 5.5rem); }
+
+/* ამბის ტექსტს სათაურიდან აცალკევებს და ხაზის სიგრძეს ზღუდავს. */
+.story-copy > p:last-child { margin-top: 1rem; max-width: 39rem; color: var(--muted); line-height: 1.9; }
+
+/* მისამართს თხელი ვერტიკალური ხაზით გამოყოფს. */
+.visit { border-inline-start: 1px solid #cec0d5; padding-inline-start: clamp(1.5rem, 4.5vw, 5rem); }
+
+/* მისამართის სათაურს მთვარის ნიშანს აშორებს. */
+.visit h3 { margin-block: .5rem; }
+
+/* მისამართს ჩვეულებრივი, ადვილად წასაკითხი შრიფტით წერს. */
+address { color: var(--muted); font-style: normal; line-height: 1.85; }
+
+/* ქვედა ზოლში ლოგოსა და ზემოთ დაბრუნების ბმულს ანაწილებს. */
+.footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.8rem; }
+
+/* ქვედა ლოგოს უფრო მცირე ზომას აძლევს. */
+.footer .brand { font-size: 1.75rem; }
+
+/* დასაწყისში დაბრუნების ბმულს წვრილ ხაზს უსვამს. */
+.top-link { font-size: .875rem; text-decoration: underline; text-underline-offset: .3em; }
+
+/* ყვავილის დეტალებს ბრაუზერის ზედა ფენაში აწყობს. */
+.detail-panel { position: fixed; inset: 0; width: min(29rem, calc(100% - 2.5rem)); max-height: calc(100% - 3rem); overflow: auto; margin: auto; padding: clamp(1.65rem, 5vw, 2.75rem); border: 1px solid var(--line); border-radius: 1.1rem; color: var(--ink); background: var(--paper); box-shadow: 0 25px 100px #1c0d2966; }
+
+/* გახსნილი აღწერის უკან გვერდს რბილად აბნელებს. */
+.detail-panel::backdrop { background: #1c1026a8; }
+
+/* დახურვის ღილაკს ფანჯრის ზედა კუთხეში ათავსებს. */
+.close { position: absolute; top: .7rem; right: .7rem; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; background: #efe7f3; border: 0; border-radius: 50%; color: #674d73; font: 1.5rem/1 Arial, sans-serif; }
+
+/* დეტალების სათაურს პანელის სიგანეს არგებს. */
+.detail-panel h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-block: .6rem 1rem; }
+
+/* ყვავილის ვრცელ აღწერას თავისუფალ სტრიქონებს აძლევს. */
+.detail-text { color: var(--muted); line-height: 1.9; }
+
+/* ერთი ღეროს ფასს ცალკე სტრიქონზე გამოყოფს. */
+.detail-price { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-top: .85rem; margin-top: 1.25rem; }
+
+/* დიდ ეკრანზე ფიქსირებული ფოტოთი პარალაქსს ქმნის. */
+@media (min-width: 701px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* გვერდის სქროლისას ფოტოს ხედვის არეს ამაგრებს. */
+  .hero-photo { background-attachment: fixed; }
+}
+
+/* თავსებად ბრაუზერებში პარალაქსს უშუალოდ სქროლს უკავშირებს. */
+@supports (animation-timeline: view()) {
+  /* ჩართული მოძრაობისას პარალაქსის რეჟიმს ირჩევს. */
+  @media (min-width: 701px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* მთავარი სექციის ხილვადობას დროის ღერძად იყენებს. */
+    .hero { view-timeline-name: --hero-scroll; view-timeline-axis: block; }
+    /* ტექსტთან შედარებით ფონს უფრო ნელა აცურებს. */
+    .hero-photo { background-attachment: scroll; animation: lunar-drift linear both; animation-timeline: --hero-scroll; animation-range: exit 0% exit 100%; }
+  }
+}
+
+/* პარალაქსის საწყის და საბოლოო წერტილებს ადგენს. */
+@keyframes lunar-drift {
+  /* გვერდის თავში ფოტო თავის ადგილზე რჩება. */
+  from { transform: translateY(0); }
+  /* სექციის გასვლისას ფონი სიმაღლის მეოთხედით ქვევით ინაცვლებს. */
+  to { transform: translateY(25%); }
+}
+
+/* ტელეფონზე სათაურს, მენიუსა და ბარათებს ვიწრო ეკრანს არგებს. */
+@media (max-width: 700px) {
+  /* მობილურ ჰედერში ლოგოსა და ბმულებს აახლოებს. */
+  .masthead-inner { min-height: 4rem; gap: .8rem; }
+  /* ლოგოს მცირე ეკრანზე ამცირებს. */
+  .masthead .brand { font-size: 1.75rem; gap: .32rem; }
+  /* მობილურ მენიუს უფრო მჭიდროდ ალაგებს. */
+  nav { gap: .85rem; font-size: .875rem; }
+  /* სტუმრობის ბმულის ჩარჩოს ავიწროებს. */
+  .visit-link { padding: .38rem .7rem; gap: .4rem; }
+  /* პანორამას ტექსტის ზემოთ სათბურისა და დრაკონისთვის ადგილს უტოვებს. */
+  .hero-photo { height: 58%; background-position: 66% 50%; mask-image: linear-gradient(#000 68%, transparent); }
+  /* ტექსტის ქვეშ მთვარის ხედს მუქ ფონში რბილად აქრობს. */
+  .hero::before { background: linear-gradient(0deg, #21162b 12%, #21162bf2 28%, #21162b99 51%, transparent 76%); }
+  /* შესავლის ტექსტს პანორამის ქვედა ნაწილში ათავსებს. */
+  .hero-inner { min-height: 37.5rem; padding-block: 14rem 4.6rem; align-items: end; }
+  /* სათაურს მობილურზე ზომიერ ზომას უნარჩუნებს. */
+  h1 { font-size: clamp(3.1rem, 9.5vw, 4.4rem); margin-block: .65rem .85rem; }
+  /* აღწერას ვიწრო ეკრანზე მოკლე ხაზებად აწყობს. */
+  .intro { max-width: 26rem; line-height: 1.7; }
+  /* დაკეცილი ფრთებისთვის მარცხნივ ადგილს ინახავს. */
+  .wing-button { margin-top: 1.25rem; }
+  /* მეორე ვარსკვლავს ტელეფონზე ტექსტისგან აშორებს. */
+  .glint-two { left: 18%; top: 20%; }
+  /* ქვედა მინიშნებებს სცენის კიდეს უახლოებს. */
+  .hero-foot { bottom: .85rem; }
+  /* კოლექციის სათაურსა და აღწერას ერთმანეთის ქვეშ ალაგებს. */
+  .section-head { align-items: start; flex-direction: column; gap: .7rem; margin-bottom: 1.25rem; }
+  /* კოლექციის აღწერის ორ წინადადებას ერთად ათავსებს. */
+  .collection-intro br { display: none; }
+  /* ყვავილების ბარათებს ერთ სვეტად აწყობს. */
+  .flower-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  /* მობილურზე ყვავილების ფოტოებს ფართო პროპორციას უნარჩუნებს. */
+  .flower-photo { aspect-ratio: 1.65; }
+  /* მისამართს სათბურის ამბის ქვემოთ ათავსებს. */
+  .greenhouse-inner { grid-template-columns: 1fr; gap: 2rem; }
+  /* მისამართის გამყოფ ხაზს ჰორიზონტალურად აბრუნებს. */
+  .visit { border: 0; border-top: 1px solid #cec0d5; padding-inline-start: 0; padding-top: 1.5rem; }
+}
+
+/* ყველაზე ვიწრო ეკრანებზე მენიუსთვის მეორე ხაზს გამოყოფს. */
+@media (max-width: 480px) {
+  /* სტუმრობის ბმულს ზედა რიგში ლოგოს პირდაპირ ათავსებს. */
+  .masthead-inner { display: grid; grid-template-columns: 1fr auto; row-gap: .3rem; padding-block: .75rem .6rem; }
+  /* მენიუს ბმულებს მშობელი ბადის უჯრებში უშვებს. */
+  nav { display: contents; }
+  /* კოლექციისა და ამბის ბმულებს ქვედა რიგში ათავსებს. */
+  nav > a:not(.visit-link) { grid-row: 2; padding-block: .15rem; }
+  /* ამბის ბმულს ქვედა რიგის მარჯვენა კიდეს უსწორებს. */
+  nav > a:nth-child(2) { justify-self: end; }
+  /* სტუმრობის ბმულს ადგილის ნიშანთან ერთად ზედა რიგზე ამაგრებს. */
+  .visit-link { grid-column: 2; grid-row: 1; }
+}
+
+/* შემცირებული მოძრაობის პარამეტრს ყველა ეფექტში ითვალისწინებს. */
+@media (prefers-reduced-motion: reduce) {
+  /* სქროლს მყისიერს ხდის და მიმდინარე ანიმაციებს თიშავს. */
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+  /* პარალაქსის ფონს ჩვეულებრივ სქროლზე აბრუნებს. */
+  .hero-photo { background-attachment: scroll; }
+  /* გადატარებისას ბარათსა და ფოტოს უძრავად ტოვებს. */
+  .flower-card:is(:hover, :focus-within), .flower-card:is(:hover, :focus-within) img { transform: none; }
+}
+
+/* ჩაშენებულ ფოტოს ინახავს, რათა პანორამა ინტერნეტის გარეშეც ჩაიტვირთოს. */
+:root { --lunar-photo: url("images/hero.webp"); }
